@@ -21,7 +21,7 @@ const sendResetOtpEmail = async (email, otp) => {
         Content: {
             Simple: {
                 Subject: {
-                    Data: "Print Cafe - Password Reset OTP",
+                    Data: "Print Caffe - Password Reset ",
                     Charset: "UTF-8"
                 },
 
@@ -47,7 +47,7 @@ const sendResetOtpEmail = async (email, otp) => {
 
                                 <br/>
 
-                                <p>Regards,<br/>Print Cafe Team</p>
+                                <p>Regards,<br/>PathFinders' Team</p>
                             </div>
                         `,
                         Charset: "UTF-8"

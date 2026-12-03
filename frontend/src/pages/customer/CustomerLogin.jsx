@@ -129,13 +129,13 @@ function CustomerLogin() {
           </button>
 
         </form>
-        {/* <button
+         <button
     type="button"
     className={styles.forgotPasswordButton}
     onClick={() => navigate("/forgot-password")}
   >
     Forgot Password
-  </button> */}
+  </button> 
 
         <p className={styles.footerText}>
           Welcome back! Please login to continue.
