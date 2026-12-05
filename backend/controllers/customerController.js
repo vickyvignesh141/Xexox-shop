@@ -26,6 +26,13 @@ const createCustomer = async (req, res) => {
                 message: "All required fields must be provided",
             });
         }
+        if (typeof email !== "string" || !email.trim()) {
+            return res.status(400).json({
+                message: "Please provide a valid email",
+            });
+        }
+
+        const normalizedEmail = email.trim().toLowerCase();
 
         // Validate password on the backend too
         if (
@@ -39,7 +46,7 @@ const createCustomer = async (req, res) => {
         }
 
         const existingCustomer = await Customer.findOne({
-            $or: [{ mobile }, { email }],
+            $or: [{ mobile }, { email: normalizedEmail }],
         });
 
         if (existingCustomer) {
@@ -54,7 +61,7 @@ const createCustomer = async (req, res) => {
             department,
             year: Number(year),
             section,
-            email,
+            email: normalizedEmail,
             password, // Customer model's pre-save hook hashes this
         });
 
@@ -159,7 +166,7 @@ const forgotPassword = async (req, res) => {
     try {
         const { email } = req.body;
 
-        if (!email) {
+        if (typeof email !== "string" || !email.trim()) {
             return res.status(400).json({
                 message: "Email is required"
             });
@@ -175,8 +182,9 @@ const forgotPassword = async (req, res) => {
 
         // Always return a generic response if the email is not registered.
         if (!customer) {
-            return res.status(200).json({
-                message: "If your email is registered, you will receive an OTP."
+            return res.status(404).json({
+                success: false,
+                message: "No account found with this email."
             });
         }
 
@@ -187,8 +195,9 @@ const forgotPassword = async (req, res) => {
             customer.resetOtpBlockedUntil &&
             customer.resetOtpBlockedUntil > now
         ) {
-            return res.status(200).json({
-                message: "If your email is registered, you will receive an OTP."
+            return res.status(429).json({
+                success: false,
+                message: "Too many OTP requests. Please try again after 24 hours."
             });
         }
 
@@ -205,8 +214,9 @@ const forgotPassword = async (req, res) => {
 
             await customer.save();
 
-            return res.status(200).json({
-                message: "If your email is registered, you will receive an OTP."
+            return res.status(429).json({
+                success: false,
+                message: "Maximum OTP resend limit reached. Try again after 24 hours."
             });
         }
 
@@ -249,7 +259,8 @@ const forgotPassword = async (req, res) => {
         }
 
         return res.status(200).json({
-            message: "If your email is registered, you will receive an OTP."
+            success: true,
+            message: "OTP sent successfully."
         });
 
     } catch (error) {
