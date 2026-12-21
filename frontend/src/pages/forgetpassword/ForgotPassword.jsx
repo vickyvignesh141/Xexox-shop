@@ -355,10 +355,7 @@ const handleResendOtp = async () => {
 
             <div className={styles.card}>
 
-                <div className={styles.brand}>
-                    <div className={styles.logo}>PC</div>
-                    <h2>Print <span>Cafe</span></h2>
-                </div>
+               
 
                 <div className={styles.iconWrapper}>
                     {step === 1 && <Mail />}
@@ -723,9 +720,6 @@ const handleResendOtp = async () => {
                     <ArrowLeft /> Back to Login
                 </button>
 
-                <div className={styles.footer}>
-                    © {new Date().getFullYear()} Print Cafe. All rights reserved.
-                </div>
 
             </div>
         </div>

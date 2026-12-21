@@ -29,7 +29,7 @@ const sendResetOtpEmail = async (email, otp) => {
                     Html: {
                         Data: `
                             <div style="font-family: Arial, sans-serif; padding: 20px;">
-                                <h2 style="color: #D4AF37;">Print Cafe</h2>
+                                <h2 style="color: #D4AF37;">Print Caffe</h2>
 
                                 <h3>Password Reset Verification</h3>
 
