@@ -290,7 +290,7 @@ function OrderHistory() {
                                                 <div className={styles.fileActions}>
                                                     {expiredFiles.has(file.s3Key) ? (
                                                         <span className={styles.expiredFile}>
-                                                            PDF Expired
+                                                            PDF Unavailable
                                                         </span>
                                                     ) : (
                                                         <button

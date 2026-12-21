@@ -361,7 +361,7 @@ function OwnerOrders() {
                       <h4 className={styles.fileName}>{file.filename}</h4>
 
                       {expiredFiles.includes(file.s3Key) ? (
-                        <span className={styles.expiredFile}>PDF Expired</span>
+                        <span className={styles.expiredFile}>PDF Unavailable</span>
                       ) : order.orderStatus !== "COMPLETED" ? (
                         <>
                           <button
