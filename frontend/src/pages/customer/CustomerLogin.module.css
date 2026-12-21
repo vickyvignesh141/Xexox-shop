@@ -41,12 +41,13 @@
   min-height: 0;
 
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 16px;
 
-  padding: 12px;
+  padding: 20px 12px 12px;
   box-sizing: border-box;
-
   overflow: hidden;
 }
 
@@ -237,6 +238,60 @@
   text-decoration: underline;
 }
 
+
+
+.downloadAppButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  width: fit-content;
+  min-width: 160px;
+  max-width: 220px;
+
+  margin: 12px 20px 0 auto;
+  padding: 9px 14px;
+
+  background: #198754;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.downloadAppButton:hover {
+  background: #146c43;
+  transform: translateY(-2px);
+}
+
+.downloadAppButton:active {
+  transform: scale(0.98);
+}
+
+@media (min-width: 769px) {
+  .downloadAppButton {
+    min-width: 180px;
+    padding: 10px 16px;
+    font-size: 12px;
+    margin-right: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .downloadAppButton {
+    min-width: 150px;
+    padding: 8px 12px;
+    font-size: 10px;
+    margin-right: 16px;
+  }
+}
 /* ===========================
    Tablet (max 768px)
 =========================== */

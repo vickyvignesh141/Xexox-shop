@@ -1,8 +1,9 @@
+
 import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { Toaster, toast } from "sonner";
-import { Loader2, Eye, EyeOff } from "lucide-react";
+import { Loader2, Eye, EyeOff, Download } from "lucide-react";
 import styles from "./CustomerLogin.module.css";
 
 function CustomerLogin() {
@@ -29,12 +30,13 @@ function CustomerLogin() {
         }
       );
 
-      // Save JWT token for protected customer APIs
       localStorage.setItem("customerToken", response.data.token);
 
-      // Save customer ID if other frontend pages need it
       if (response.data.customer?._id) {
-        localStorage.setItem("xeroxCustomerId", response.data.customer._id);
+        localStorage.setItem(
+          "xeroxCustomerId",
+          response.data.customer._id
+        );
       }
 
       toast.success("Login successful!");
@@ -48,7 +50,8 @@ function CustomerLogin() {
       const message =
         status >= 500
           ? "Server error. Please try again later."
-          : error.response?.data?.message || "Login failed. Please try again.";
+          : error.response?.data?.message ||
+          "Login failed. Please try again.";
 
       toast.error(message, {
         duration: 3000,
@@ -60,6 +63,14 @@ function CustomerLogin() {
 
   return (
     <div className={styles.loginPage}>
+      <a
+        href="https://printcaffe.in/downloads/PrintCafe.apk"
+        download="PrintCafe.apk"
+        className={styles.downloadAppButton}
+      >
+        <Download size={20} />
+        DOWNLOAD AS  APP
+      </a>
       <div className={styles.loginContainer}>
         <Toaster position="top-right" richColors duration={3000} />
 
@@ -88,6 +99,7 @@ function CustomerLogin() {
 
           <div className={styles.formGroup}>
             <label htmlFor="password">Password</label>
+
             <div className={styles.passwordWrapper}>
               <input
                 id="password"
@@ -101,6 +113,7 @@ function CustomerLogin() {
                 minLength={6}
                 required
               />
+
               <button
                 type="button"
                 className={styles.eyeButton}
@@ -108,7 +121,11 @@ function CustomerLogin() {
                 aria-label={showPassword ? "Hide password" : "Show password"}
                 title={showPassword ? "Hide password" : "Show password"}
               >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                {showPassword ? (
+                  <EyeOff size={18} />
+                ) : (
+                  <Eye size={18} />
+                )}
               </button>
             </div>
           </div>
@@ -127,15 +144,15 @@ function CustomerLogin() {
               "LOGIN"
             )}
           </button>
-
         </form>
-         <button
-    type="button"
-    className={styles.forgotPasswordButton}
-    onClick={() => navigate("/forgot-password")}
-  >
-    Forgot Password
-  </button> 
+
+        <button
+          type="button"
+          className={styles.forgotPasswordButton}
+          onClick={() => navigate("/forgot-password")}
+        >
+          Forgot Password
+        </button>
 
         <p className={styles.footerText}>
           Welcome back! Please login to continue.
@@ -151,6 +168,8 @@ function CustomerLogin() {
             Register
           </button>
         </p>
+
+        
       </div>
     </div>
   );
